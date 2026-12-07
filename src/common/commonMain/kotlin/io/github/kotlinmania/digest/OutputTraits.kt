@@ -1,72 +1,4 @@
-// port-lint: source lib.rs
 package io.github.kotlinmania.digest
-
-/**
- * Traits which describe cryptographic hash functions and message
- * authentication algorithms.
- *
- * The Rust crate organizes this surface into high-level convenience traits,
- * mid-level algorithm traits, marker traits, and lower-level block traits.
- * Kotlin does not have Rust associated types, so byte arrays carry fixed-size
- * outputs, blocks, and keys while interfaces expose the corresponding sizes.
- */
-
-/** Fixed-size output bytes produced by an algorithm. */
-typealias Output<S> = ByteArray
-
-/** Fixed-size key bytes accepted by a keyed algorithm. */
-typealias Key<S> = ByteArray
-
-/** Fixed-size input block bytes consumed by a block-level algorithm. */
-typealias Block<S> = ByteArray
-
-/** Returns this key as a byte slice. */
-fun ByteArray.asSlice(): ByteArray = this
-
-/** Types which consume data with byte granularity. */
-interface Update {
-    /** Update state using the provided data. */
-    fun update(data: ByteArray)
-
-    /** Digest input data in a chained manner. */
-    fun chain(data: ByteArray): Update {
-        update(data)
-        return this
-    }
-}
-
-/** Types which can reset themselves to their initial state. */
-interface Reset {
-    /** Reset the value to its initial state. */
-    fun reset()
-}
-
-/** Types with a fixed output size. */
-interface OutputSizeUser {
-    /** Output size in bytes. */
-    val outputSize: Int
-}
-
-/** Types with a fixed input block size. */
-interface BlockSizeUser {
-    /** Block size in bytes. */
-    val blockSize: Int
-}
-
-/** Types with a fixed key size. */
-interface KeySizeUser {
-    /** Key size in bytes. */
-    val keySize: Int
-}
-
-/** Types initialized from a key. */
-interface KeyInit<S> {
-    /** Create a value from a fixed-size key. */
-    fun new(key: Key<S>): S
-
-    /** Create a value from a variable-size key. */
-    fun newFromSlice(key: ByteArray): Result<S>
-}
 
 /** Trait for hash functions with fixed-size output. */
 interface FixedOutput :
@@ -205,19 +137,10 @@ interface VariableOutputReset :
     /** Write the result into [out] and reset state. */
     fun finalizeVariableReset(out: ByteArray): Result<Unit>
 
-    /** Retrieve result into a byte array and reset the hasher state. */
+    /** Retrieve result into a byte array and reset state. */
     fun finalizeBoxedReset(): ByteArray {
         val buf = ByteArray(outputSize())
         finalizeVariableReset(buf).getOrThrow()
         return buf
     }
 }
-
-/** Error used in variable hash traits. */
-class InvalidOutputSize : IllegalArgumentException("invalid output size")
-
-/** Buffer length is not equal to hash output size. */
-class InvalidBufferSize : IllegalArgumentException("invalid buffer length")
-
-/** Key length is not valid for a keyed algorithm. */
-class InvalidLength : IllegalArgumentException("invalid key length")

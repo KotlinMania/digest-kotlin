@@ -16,13 +16,13 @@ interface AlgorithmName {
 }
 
 /** Block-buffer behavior marker. */
-sealed interface BufferKind
+sealed class BufferKind
 
 /** Eager block-buffer behavior. */
-data object Eager : BufferKind
+data object Eager : BufferKind()
 
 /** Lazy block-buffer behavior. */
-data object Lazy : BufferKind
+data object Lazy : BufferKind()
 
 /** Buffer type used by block-level algorithms. */
 class Buffer<S>(

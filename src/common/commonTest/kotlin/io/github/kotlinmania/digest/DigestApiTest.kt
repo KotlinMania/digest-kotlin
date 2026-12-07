@@ -11,6 +11,7 @@ import io.github.kotlinmania.digest.coreapi.Eager
 import io.github.kotlinmania.digest.coreapi.ExtendableOutputCore
 import io.github.kotlinmania.digest.coreapi.FixedOutputCore
 import io.github.kotlinmania.digest.coreapi.Lazy
+import io.github.kotlinmania.digest.coreapi.RtVariableCoreWrapper
 import io.github.kotlinmania.digest.coreapi.TruncSide
 import io.github.kotlinmania.digest.coreapi.UpdateCore
 import io.github.kotlinmania.digest.coreapi.VariableOutputCore
@@ -337,6 +338,50 @@ class DigestApiTest {
                 create = { key -> StaticMac(key) },
             )
         assertNull(result)
+    }
+
+    @Test
+    fun bufferLen64PaddingLeEmitsLittleEndianLengthAndTailBlock() {
+        val singleBlocks = mutableListOf<ByteArray>()
+        val singleBuffer = Buffer<SampleSize>(64)
+        singleBuffer.digestBlocks(byteArrayOf(1, 2, 3)) { emitted -> singleBlocks += emitted }
+        singleBuffer.len64PaddingLe(24uL) { block -> singleBlocks += block }
+
+        assertEquals(1, singleBlocks.size)
+        assertContentEquals(byteArrayOf(1, 2, 3), singleBlocks[0].copyOfRange(0, 3))
+        assertEquals(0x80.toByte(), singleBlocks[0][3])
+        assertContentEquals(byteArrayOf(24, 0, 0, 0, 0, 0, 0, 0), singleBlocks[0].copyOfRange(56, 64))
+        assertEquals(0, singleBuffer.getPos())
+
+        val twoBlocks = mutableListOf<ByteArray>()
+        val tailBuffer = Buffer<SampleSize>(64)
+        tailBuffer.digestBlocks(ByteArray(60) { it.toByte() }) { emitted -> twoBlocks += emitted }
+        tailBuffer.len64PaddingLe(480uL) { block -> twoBlocks += block }
+
+        assertEquals(2, twoBlocks.size)
+        assertEquals(0x80.toByte(), twoBlocks[0][60])
+        assertContentEquals(byteArrayOf(0xE0.toByte(), 1, 0, 0, 0, 0, 0, 0), twoBlocks[1].copyOfRange(56, 64))
+        assertEquals(0, tailBuffer.getPos())
+    }
+
+    @Test
+    fun rtVariableCoreWrapperSupportsLeftRightTruncationResetAndErrorChecks() {
+        val leftPrototype = StaticVariableCore(byteArrayOf(10, 20, 30, 40), TruncSide.Left)
+        val leftWrapper = RtVariableCoreWrapper.new(leftPrototype, 2).getOrThrow()
+        assertEquals(4, leftWrapper.maxOutputSize)
+        assertEquals(2, leftWrapper.outputSize())
+        leftWrapper.update(byteArrayOf(1, 2, 3))
+        assertContentEquals(byteArrayOf(10, 20), leftWrapper.finalizeBoxed())
+
+        val rightPrototype = StaticVariableCore(byteArrayOf(10, 20, 30, 40), TruncSide.Right)
+        val rightWrapper = RtVariableCoreWrapper.new(rightPrototype, 2).getOrThrow()
+        val rightOut = ByteArray(2)
+        assertTrue(rightWrapper.finalizeVariableReset(rightOut).isSuccess)
+        assertContentEquals(byteArrayOf(30, 40), rightOut)
+
+        assertTrue(rightWrapper.finalizeVariable(ByteArray(3)).isFailure)
+        assertTrue(RtVariableCoreWrapper.new(leftPrototype, 0).isFailure)
+        assertTrue(RtVariableCoreWrapper.new(leftPrototype, 5).isFailure)
     }
 
     // --- test implementations ---
