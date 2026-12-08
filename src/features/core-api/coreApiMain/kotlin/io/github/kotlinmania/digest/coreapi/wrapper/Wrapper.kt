@@ -56,7 +56,7 @@ public open class CoreWrapper<T, BufferKind> internal constructor(
         public operator fun <T, BufferKind> invoke(
             core: T,
             buffer: BlockBuffer<BlockSize, BufferKind>,
-        ): CoreWrapper<T, BufferKind> = CoreWrapper<T, BufferKind>(
+        ): CoreWrapper<T, BufferKind> where T : BufferKindUser<BufferKind> = CoreWrapper<T, BufferKind>(
             core = core,
             bufferCtorArg = buffer,
         )

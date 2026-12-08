@@ -38,7 +38,7 @@ public open class RtVariableCoreWrapper<T, BufferKind> internal constructor(
 
     public open fun clone(): RtVariableCoreWrapper<T, BufferKind> = RtVariableCoreWrapper(core, buffer, outputSize)
 
-    public open fun finalizeDirty(out: MutableList<UByte>, truncSideTVal: TruncSide): Result<Unit, InvalidBufferSize> {
+    public open fun finalizeDirty(out: MutableList<UByte>): Result<Unit, InvalidBufferSize> {
         val core = this.core
         val buffer = this.buffer
         val outputSize = this.outputSize
@@ -49,7 +49,7 @@ public open class RtVariableCoreWrapper<T, BufferKind> internal constructor(
         core.finalizeVariableCore(buffer, fullRes)
         val n = out.size
         val m = fullRes.len() - n
-        when (truncSideTVal) {
+        when (core.TRUNC_SIDE) {
             TruncSide.Left -> run { val dstTmp0 = out; val srcTmp0 = fullRes[0 until n]; for (idxTmp0 in srcTmp0.indices) dstTmp0[idxTmp0] = srcTmp0[idxTmp0] }
             TruncSide.Right -> run { val dstTmp1 = out; val srcTmp1 = fullRes[m until fullRes.size]; for (idxTmp1 in srcTmp1.indices) dstTmp1[idxTmp1] = srcTmp1[idxTmp1] }
         }
@@ -69,14 +69,14 @@ public open class RtVariableCoreWrapper<T, BufferKind> internal constructor(
 
     public override fun outputSize(): Int = this.outputSize
 
-    public override fun finalizeVariable(out: MutableList<UByte>, truncSideTVal: TruncSide): Result<Unit, InvalidBufferSize> = this.finalizeDirty(out, truncSideTVal)
+    public override fun finalizeVariable(out: MutableList<UByte>): Result<Unit, InvalidBufferSize> = this.finalizeDirty(out)
 
     public companion object {
         public operator fun <T, BufferKind> invoke(
             core: T,
             buffer: BlockBuffer<BlockSize, BufferKind>,
             outputSize: Int,
-        ): RtVariableCoreWrapper<T, BufferKind> = RtVariableCoreWrapper<T, BufferKind>(
+        ): RtVariableCoreWrapper<T, BufferKind> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T> = RtVariableCoreWrapper<T, BufferKind>(
             core = core,
             bufferCtorArg = buffer,
             outputSize = outputSize,
@@ -102,8 +102,8 @@ public fun <BufferKind, T> RtVariableCoreWrapper<T, BufferKind>.reset() where T 
     this.core.reset()
 }
 
-public fun <BufferKind, T> RtVariableCoreWrapper<T, BufferKind>.finalizeVariableReset(out: MutableList<UByte>, truncSideTVal: TruncSide): Result<Unit, InvalidBufferSize> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T>, T : Reset {
-    when (val tryResult = this.finalizeDirty(out, truncSideTVal)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, InvalidBufferSize>(tryResult.errValue()) }
+public fun <BufferKind, T> RtVariableCoreWrapper<T, BufferKind>.finalizeVariableReset(out: MutableList<UByte>): Result<Unit, InvalidBufferSize> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T>, T : Reset {
+    when (val tryResult = this.finalizeDirty(out)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, InvalidBufferSize>(tryResult.errValue()) }
     this.core.reset()
     this.buffer.reset()
     return Result.Ok<Unit, InvalidBufferSize>(Unit)

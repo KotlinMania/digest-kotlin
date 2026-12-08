@@ -3,8 +3,8 @@
 
 package io.github.kotlinmania.digest.dev.rng
 
+import io.github.kotlinmania.rustlang.core.mem.chunksExactMut
 import io.github.kotlinmania.rustlang.core.num.wrapping.Wrapping
-import io.github.kotlinmania.rustlang.core.slice.copyFromSlice
 
 // Xorshift RNG used for tests. Based on the `randXorshift` crate.
 
@@ -38,7 +38,7 @@ public open class XorShiftRng internal constructor(
 
     public open fun fill(buf: UByteArray) {
         for (chunk in buf.chunksExactMut(4)) {
-            chunk.copyFromSlice(run { val rawBits = this.nextU32(); ubyteArrayOf(rawBits.toUByte(), (rawBits shr 8).toUByte(), (rawBits shr 16).toUByte(), (rawBits shr 24).toUByte()) })
+            run { val dstTmp0 = chunk; val srcTmp0 = (run { val rawBits = this.nextU32(); ubyteArrayOf(rawBits.toUByte(), (rawBits shr 8).toUByte(), (rawBits shr 16).toUByte(), (rawBits shr 24).toUByte()) }); for (idxTmp0 in srcTmp0.indices) dstTmp0[idxTmp0] = srcTmp0[idxTmp0] }
         }
     }
 

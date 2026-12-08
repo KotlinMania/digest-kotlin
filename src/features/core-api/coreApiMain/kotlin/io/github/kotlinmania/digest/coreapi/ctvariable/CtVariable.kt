@@ -57,12 +57,12 @@ public open class CtVariableCoreWrapper<T, OutSize, O, BufferKind> internal cons
         this.inner.updateBlocks(blocks)
     }
 
-    public override fun finalizeFixedCore(buffer: Buffer<CtVariableCoreWrapper<T, OutSize, O, BufferKind>>, out: GenericArray<UByte, OutSize>, truncSideTVal: TruncSide) {
+    public override fun finalizeFixedCore(buffer: Buffer<CtVariableCoreWrapper<T, OutSize, O, BufferKind>>, out: GenericArray<UByte, OutSize>) {
         val fullRes = Unit
         this.inner.finalizeVariableCore(buffer, fullRes)
         val n = out.len()
         val m = fullRes.len() - n
-        when (truncSideTVal) {
+        when (fullRes.TRUNC_SIDE) {
             TruncSide.Left -> out.copyFromSlice(fullRes[0 until n])
             TruncSide.Right -> out.copyFromSlice(fullRes[m until fullRes.size])
         }
@@ -77,7 +77,7 @@ public open class CtVariableCoreWrapper<T, OutSize, O, BufferKind> internal cons
         public operator fun <T, OutSize, O, BufferKind> invoke(
             inner: T,
             out: PhantomData<Pair<OutSize, O>>,
-        ): CtVariableCoreWrapper<T, OutSize, O, BufferKind> = CtVariableCoreWrapper<T, OutSize, O, BufferKind>(
+        ): CtVariableCoreWrapper<T, OutSize, O, BufferKind> where T : VariableOutputCore<T, BufferKind>, OutSize : ArrayLength<UByte>, OutSize : IsLessOrEqual<OutputSize> = CtVariableCoreWrapper<T, OutSize, O, BufferKind>(
             inner = inner,
             outCtorArg = out,
         )

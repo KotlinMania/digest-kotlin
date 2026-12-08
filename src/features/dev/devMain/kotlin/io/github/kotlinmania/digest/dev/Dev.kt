@@ -1,6 +1,4 @@
 // port-lint: source dev.rs
-@file:OptIn(ExperimentalUnsignedTypes::class)
-
 package io.github.kotlinmania.digest.dev
 
 import io.github.kotlinmania.digest.Update
@@ -12,7 +10,7 @@ import io.github.kotlinmania.digest.dev.rng.RNG
  * Feed ~1 MiB of pseudorandom data to an updatable state.
  */
 public fun <D : Update<*>> feedRand16mib(d: D) {
-    val buf = UByteArray(1024) { 0u.toUByte() }
+    val buf = MutableList(1024) { 0u.toUByte() }
     val rng = RNG
     val n = 16 * (1 shl 20) / buf.size
     for (unused in 0 until n) {

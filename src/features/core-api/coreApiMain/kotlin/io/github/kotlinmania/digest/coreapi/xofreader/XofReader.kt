@@ -41,7 +41,7 @@ public open class XofReaderCoreWrapper<T> internal constructor(
         public operator fun <T> invoke(
             core: T,
             buffer: EagerBuffer<BlockSize>,
-        ): XofReaderCoreWrapper<T> = XofReaderCoreWrapper<T>(
+        ): XofReaderCoreWrapper<T> where T : XofReaderCore<T> = XofReaderCoreWrapper<T>(
             core = core,
             bufferCtorArg = buffer,
         )

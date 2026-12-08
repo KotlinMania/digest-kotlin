@@ -29,9 +29,6 @@ rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.
 digest-commonMainApi = [
   "rust-lang-kotlin",
 ]
-rust-lang-commonMain = [
-  "rust-lang-kotlin",
-]
 digest-kotlin-core-api-featureMain = [
   "rust-lang-kotlin",
 ]
