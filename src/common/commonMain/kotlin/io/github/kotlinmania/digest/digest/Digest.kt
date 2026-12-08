@@ -208,4 +208,4 @@ public fun <D> D.outputSize(toUsizeDFn: () -> Int): Int where D : Update<*>, D :
 
 public fun <D> D.boxClone(): DynDigest where D : Update<*>, D : FixedOutputReset<D>, D : Reset = this.clone()
 
-public fun DynDigest.clone(): DynDigest = this.boxClone().deref()
+public fun DynDigest.clone(): DynDigest = this.boxClone()
