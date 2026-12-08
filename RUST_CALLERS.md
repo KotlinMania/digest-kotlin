@@ -16,27 +16,43 @@ For every Rust crate this repo owns (under `tmp/`), this file lists every **cros
 
 | package | module | inbound use sites | distinct caller crates | distinct caller repos | codex sites |
 |---|---|---:|---:|---:|---:|
-| `digest` | `digest` | 104 | 3 | 3 | 0 |
+| `digest` | `digest` | 136 | 4 | 4 | 0 |
 
 ## `digest`
 
-### Inbound symbols (57 distinct, 104 total `use` sites)
+### Inbound symbols (70 distinct, 136 total `use` sites)
 
 Sorted by codex demand, then total demand. The first symbols are the priority queue for porting `digest`.
 
-#### `digest::Digest` — 4 site(s) (0 codex, 4 other, 3 caller crates)
+#### `digest::Digest` — 5 site(s) (0 codex, 5 other, 4 caller crates)
 
 - `hmac-kotlin/hmac` `src/lib.rs:93` — `use digest::Digest`
 - `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::Digest`
 - `sha1-kotlin/sha1` `src/lib.rs:50` — `pub_use digest::Digest`
 - `sha2-kotlin/sha2` `src/lib.rs:68` — `pub_use digest::Digest`
+- `sha3-kotlin/sha3` `src/lib.rs:11` — `pub_use digest::Digest`
 
-#### `digest::Output` — 4 site(s) (0 codex, 4 other, 3 caller crates)
+#### `digest::Output` — 5 site(s) (0 codex, 5 other, 4 caller crates)
 
 - `hmac-kotlin/hmac` `src/optim.rs:5` — `use digest::Output`
 - `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::Output`
 - `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::Output`
 - `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::Output`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::Output`
+
+#### `digest` — 4 site(s) (0 codex, 4 other, 4 caller crates)
+
+- `hmac-kotlin/hmac` `src/lib.rs:90` — `pub_use digest`
+- `sha1-kotlin/sha1` `src/lib.rs:50` — `pub_use digest`
+- `sha2-kotlin/sha2` `src/lib.rs:68` — `pub_use digest`
+- `sha3-kotlin/sha3` `src/lib.rs:11` — `pub_use digest`
+
+#### `digest::HashMarker` — 4 site(s) (0 codex, 4 other, 4 caller crates)
+
+- `hmac-kotlin/hmac` `src/optim.rs:5` — `use digest::HashMarker`
+- `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::HashMarker`
+- `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::HashMarker`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::HashMarker`
 
 #### `digest::core_api::Block` — 4 site(s) (0 codex, 4 other, 3 caller crates)
 
@@ -52,23 +68,42 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::core_api::BlockSizeUser`
 - `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::core_api::BlockSizeUser`
 
-#### `digest` — 3 site(s) (0 codex, 3 other, 3 caller crates)
+#### `digest::typenum::Unsigned` — 4 site(s) (0 codex, 4 other, 3 caller crates)
 
-- `hmac-kotlin/hmac` `src/lib.rs:90` — `pub_use digest`
-- `sha1-kotlin/sha1` `src/lib.rs:50` — `pub_use digest`
-- `sha2-kotlin/sha2` `src/lib.rs:68` — `pub_use digest`
+- `sha1-kotlin/sha1` `src/compress.rs:2` — `use digest::typenum::Unsigned`
+- `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::typenum::Unsigned`
+- `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::typenum::Unsigned`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::typenum::Unsigned`
 
-#### `digest::HashMarker` — 3 site(s) (0 codex, 3 other, 3 caller crates)
+#### `digest::Reset` — 3 site(s) (0 codex, 3 other, 2 caller crates)
 
-- `hmac-kotlin/hmac` `src/optim.rs:5` — `use digest::HashMarker`
-- `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::HashMarker`
-- `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::HashMarker`
+- `hmac-kotlin/hmac` `src/optim.rs:4` — `use digest::Reset`
+- `hmac-kotlin/hmac` `src/simple.rs:8` — `use digest::Reset`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::Reset`
+
+#### `digest::bench_update` — 3 site(s) (0 codex, 3 other, 3 caller crates)
+
+- `sha1-kotlin/sha1` `benches/mod.rs:3` — `use digest::bench_update`
+- `sha2-kotlin/sha2` `benches/mod.rs:3` — `use digest::bench_update`
+- `sha3-kotlin/sha3` `benches/mod.rs:3` — `use digest::bench_update`
 
 #### `digest::block_buffer::Eager` — 3 site(s) (0 codex, 3 other, 3 caller crates)
 
 - `hmac-kotlin/hmac` `src/optim.rs:5` — `use digest::block_buffer::Eager`
 - `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::block_buffer::Eager`
 - `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::block_buffer::Eager`
+
+#### `digest::const_oid::AssociatedOid` — 3 site(s) (0 codex, 3 other, 3 caller crates)
+
+- `sha1-kotlin/sha1` `src/lib.rs:55` — `use digest::const_oid::AssociatedOid`
+- `sha2-kotlin/sha2` `src/lib.rs:72` — `use digest::const_oid::AssociatedOid`
+- `sha3-kotlin/sha3` `src/oids.rs:1` — `use digest::const_oid::AssociatedOid`
+
+#### `digest::const_oid::ObjectIdentifier` — 3 site(s) (0 codex, 3 other, 3 caller crates)
+
+- `sha1-kotlin/sha1` `src/lib.rs:55` — `use digest::const_oid::ObjectIdentifier`
+- `sha2-kotlin/sha2` `src/lib.rs:72` — `use digest::const_oid::ObjectIdentifier`
+- `sha3-kotlin/sha3` `src/oids.rs:1` — `use digest::const_oid::ObjectIdentifier`
 
 #### `digest::core_api::AlgorithmName` — 3 site(s) (0 codex, 3 other, 3 caller crates)
 
@@ -106,17 +141,27 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::core_api::UpdateCore`
 - `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::core_api::UpdateCore`
 
+#### `digest::dev::fixed_reset_test` — 3 site(s) (0 codex, 3 other, 3 caller crates)
+
+- `sha1-kotlin/sha1` `tests/mod.rs:1` — `use digest::dev::fixed_reset_test`
+- `sha2-kotlin/sha2` `tests/mod.rs:1` — `use digest::dev::fixed_reset_test`
+- `sha3-kotlin/sha3` `tests/mod.rs:1` — `use digest::dev::fixed_reset_test`
+
 #### `digest::typenum::U64` — 3 site(s) (0 codex, 3 other, 2 caller crates)
 
 - `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::typenum::U64`
 - `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::typenum::U64`
 - `sha2-kotlin/sha2` `src/sha256.rs:1` — `use digest::typenum::U64`
 
-#### `digest::typenum::Unsigned` — 3 site(s) (0 codex, 3 other, 2 caller crates)
+#### `digest::FixedOutput` — 2 site(s) (0 codex, 2 other, 2 caller crates)
 
-- `sha1-kotlin/sha1` `src/compress.rs:2` — `use digest::typenum::Unsigned`
-- `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::typenum::Unsigned`
-- `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::typenum::Unsigned`
+- `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::FixedOutput`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::FixedOutput`
+
+#### `digest::FixedOutputReset` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+
+- `hmac-kotlin/hmac` `src/simple.rs:8` — `use digest::FixedOutputReset`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::FixedOutputReset`
 
 #### `digest::KeyInit` — 2 site(s) (0 codex, 2 other, 1 caller crates)
 
@@ -128,25 +173,35 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `hmac-kotlin/hmac` `src/optim.rs:5` — `use digest::MacMarker`
 - `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::MacMarker`
 
-#### `digest::Reset` — 2 site(s) (0 codex, 2 other, 1 caller crates)
+#### `digest::OutputSizeUser` — 2 site(s) (0 codex, 2 other, 2 caller crates)
 
-- `hmac-kotlin/hmac` `src/optim.rs:4` — `use digest::Reset`
-- `hmac-kotlin/hmac` `src/simple.rs:8` — `use digest::Reset`
+- `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::OutputSizeUser`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::OutputSizeUser`
 
-#### `digest::bench_update` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+#### `digest::Update` — 2 site(s) (0 codex, 2 other, 2 caller crates)
 
-- `sha1-kotlin/sha1` `benches/mod.rs:3` — `use digest::bench_update`
-- `sha2-kotlin/sha2` `benches/mod.rs:3` — `use digest::bench_update`
+- `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::Update`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::Update`
 
-#### `digest::const_oid::AssociatedOid` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+#### `digest::consts::U28` — 2 site(s) (0 codex, 2 other, 2 caller crates)
 
-- `sha1-kotlin/sha1` `src/lib.rs:55` — `use digest::const_oid::AssociatedOid`
-- `sha2-kotlin/sha2` `src/lib.rs:72` — `use digest::const_oid::AssociatedOid`
+- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U28`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U28`
 
-#### `digest::const_oid::ObjectIdentifier` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+#### `digest::consts::U32` — 2 site(s) (0 codex, 2 other, 2 caller crates)
 
-- `sha1-kotlin/sha1` `src/lib.rs:55` — `use digest::const_oid::ObjectIdentifier`
-- `sha2-kotlin/sha2` `src/lib.rs:72` — `use digest::const_oid::ObjectIdentifier`
+- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U32`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U32`
+
+#### `digest::consts::U48` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+
+- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U48`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U48`
+
+#### `digest::consts::U64` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+
+- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U64`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U64`
 
 #### `digest::core_api::FixedOutputCore` — 2 site(s) (0 codex, 2 other, 2 caller crates)
 
@@ -168,28 +223,20 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `sha1-kotlin/sha1` `tests/mod.rs:1` — `use digest::dev::feed_rand_16mib`
 - `sha2-kotlin/sha2` `tests/mod.rs:1` — `use digest::dev::feed_rand_16mib`
 
-#### `digest::dev::fixed_reset_test` — 2 site(s) (0 codex, 2 other, 2 caller crates)
-
-- `sha1-kotlin/sha1` `tests/mod.rs:1` — `use digest::dev::fixed_reset_test`
-- `sha2-kotlin/sha2` `tests/mod.rs:1` — `use digest::dev::fixed_reset_test`
-
 #### `digest::generic_array::GenericArray` — 2 site(s) (0 codex, 2 other, 1 caller crates)
 
 - `sha2-kotlin/sha2` `src/sha256.rs:1` — `use digest::generic_array::GenericArray`
 - `sha2-kotlin/sha2` `src/sha512.rs:1` — `use digest::generic_array::GenericArray`
 
+#### `digest::new_test` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+
+- `sha2-kotlin/sha2` `tests/mod.rs:2` — `use digest::new_test`
+- `sha3-kotlin/sha3` `tests/mod.rs:2` — `use digest::new_test`
+
 #### `digest::typenum::U128` — 2 site(s) (0 codex, 2 other, 1 caller crates)
 
 - `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::typenum::U128`
 - `sha2-kotlin/sha2` `src/sha512.rs:1` — `use digest::typenum::U128`
-
-#### `digest::FixedOutput` — 1 site(s) (0 codex, 1 other, 1 caller crates)
-
-- `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::FixedOutput`
-
-#### `digest::FixedOutputReset` — 1 site(s) (0 codex, 1 other, 1 caller crates)
-
-- `hmac-kotlin/hmac` `src/simple.rs:8` — `use digest::FixedOutputReset`
 
 #### `digest::InvalidLength` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
@@ -203,29 +250,49 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 
 - `hmac-kotlin/hmac` `src/lib.rs:92` — `pub_use digest::Mac`
 
-#### `digest::OutputSizeUser` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+#### `digest::common::AlgorithmName` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
-- `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::OutputSizeUser`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::common::AlgorithmName`
 
-#### `digest::Update` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+#### `digest::common::BlockSizeUser` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
-- `hmac-kotlin/hmac` `src/simple.rs:3` — `use digest::Update`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::common::BlockSizeUser`
 
-#### `digest::consts::U28` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+#### `digest::common::hazmat::DeserializeStateError` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
-- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U28`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::common::hazmat::DeserializeStateError`
 
-#### `digest::consts::U32` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+#### `digest::common::hazmat::SerializableState` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
-- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U32`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::common::hazmat::SerializableState`
 
-#### `digest::consts::U48` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+#### `digest::common::hazmat::SerializedState` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
-- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U48`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::common::hazmat::SerializedState`
 
-#### `digest::consts::U64` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+#### `digest::consts::U104` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
-- `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::consts::U64`
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U104`
+
+#### `digest::consts::U136` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U136`
+
+#### `digest::consts::U144` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U144`
+
+#### `digest::consts::U200` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U200`
+
+#### `digest::consts::U201` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U201`
+
+#### `digest::consts::U72` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `sha3-kotlin/sha3` `src/lib.rs:15` — `use digest::consts::U72`
 
 #### `digest::core_api::CoreProxy` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
@@ -275,6 +342,10 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 
 - `hmac-kotlin/hmac` `src/optim.rs:5` — `use digest::generic_array::typenum::U256`
 
+#### `digest::hash_serialization_test` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `sha3-kotlin/sha3` `tests/serialization.rs:1` — `use digest::hash_serialization_test`
+
 #### `digest::impl_oid_carrier` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
 - `sha2-kotlin/sha2` `src/lib.rs:73` — `use digest::impl_oid_carrier`
@@ -287,10 +358,6 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 
 - `hmac-kotlin/hmac` `tests/mod.rs:4` — `use digest::new_resettable_mac_test as test`
 
-#### `digest::new_test` — 1 site(s) (0 codex, 1 other, 1 caller crates)
-
-- `sha2-kotlin/sha2` `tests/mod.rs:2` — `use digest::new_test`
-
 #### `digest::typenum::U20` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
 - `sha1-kotlin/sha1` `src/lib.rs:56` — `use digest::typenum::U20`
@@ -298,3 +365,7 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 #### `digest::typenum::U32` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
 - `sha2-kotlin/sha2` `src/core_api.rs:3` — `use digest::typenum::U32`
+
+#### `digest::zeroize::Zeroize` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `sha3-kotlin/sha3` `src/lib.rs:130` — `use digest::zeroize::Zeroize`

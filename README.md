@@ -11,7 +11,7 @@ This repo was started to provide the real sibling dependency that
 
 ```kotlin
 dependencies {
-    implementation("io.github.kotlinmania:digest-kotlin:0.1.0")
+    implementation("io.github.kotlinmania:digest-kotlin:0.1.1")
 }
 ```
 
