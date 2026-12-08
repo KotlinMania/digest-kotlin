@@ -7,6 +7,7 @@ ktlintEngine = "1.8.0"
 kotlinxBenchmark = "0.5.0"
 
 androidxTestRunner = "1.7.0"
+rustLang = "0.3.5"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -22,5 +23,21 @@ ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
 kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-runtime", version.ref = "kotlinxBenchmark" }
 
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
+rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
 
 [bundles]
+digest-commonMainApi = [
+  "rust-lang-kotlin",
+]
+rust-lang-commonMain = [
+  "rust-lang-kotlin",
+]
+digest-kotlin-core-api-featureMain = [
+  "rust-lang-kotlin",
+]
+digest-kotlin-dev-featureMain = [
+  "rust-lang-kotlin",
+]
+digest-kotlin-mac-featureMain = [
+  "rust-lang-kotlin",
+]
