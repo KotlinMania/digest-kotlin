@@ -14,6 +14,10 @@ import io.github.kotlinmania.digest.Update
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.convert.AsRef
 import io.github.kotlinmania.rustlang.core.fmt.Error
+import io.github.kotlinmania.rustlang.core.fmt.Formatter
+import io.github.kotlinmania.rustlang.core.mem.ReprKind
+import io.github.kotlinmania.rustlang.core.mem.StructLayout
+import io.github.kotlinmania.rustlang.core.mem.StructTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.get
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.subtle.Choice
@@ -250,9 +254,33 @@ public open class CtOutput<T : OutputSizeUser> internal constructor(
 public open class MacError {
     public open fun clone(): MacError = MacError()
 
-    public open fun fmt(f: StringBuilder): Result<Unit, Error> = run { f.append("MAC tag mismatch"); Result.Ok<Unit, Error>(Unit) }
+    override fun equals(other: Any?): Boolean = other is MacError
+
+    override fun hashCode(): Int = 0
+
+    public open fun fmt(f: Formatter): Result<Unit, Error> =
+        run {
+            f.writeStr("MAC tag mismatch")
+            Result.Ok<Unit, Error>(Unit)
+        }
 
     public companion object {
+        public val TYPE_LAYOUT: StructTypeLayout<MacError> =
+            StructTypeLayout(
+                StructLayout.compute(
+                    name = "MacError",
+                    fields = emptyList(),
+                    repr = ReprKind.RUST,
+                ),
+                { addr ->
+                    MacError()
+                },
+                { addr, value ->
+                },
+            )
+
+        public fun typeLayout(): StructTypeLayout<MacError> = TYPE_LAYOUT
+
         public fun default(): MacError = MacError()
     }
 }

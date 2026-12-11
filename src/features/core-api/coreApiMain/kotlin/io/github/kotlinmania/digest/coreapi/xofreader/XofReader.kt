@@ -10,6 +10,7 @@ import io.github.kotlinmania.cryptocommon.typenum.U256
 import io.github.kotlinmania.digest.XofReader
 import io.github.kotlinmania.digest.coreapi.XofReaderCore
 import io.github.kotlinmania.rustlang.core.fmt.Error
+import io.github.kotlinmania.rustlang.core.fmt.Formatter
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.result.Result
 
@@ -48,7 +49,13 @@ public open class XofReaderCoreWrapper<T> internal constructor(
     }
 }
 
-public fun <T> XofReaderCoreWrapper<T>.fmt(f: StringBuilder, writeAlgNameTFn: (StringBuilder) -> Any?): Result<Unit, Error> where T : XofReaderCore<T>, T : AlgorithmName {
-    when (val tryResult = writeAlgNameTFn(f)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue()) }
-    return run { f.append(" { .. }"); Result.Ok<Unit, Error>(Unit) }
+public fun <T> XofReaderCoreWrapper<T>.fmt(f: Formatter, writeAlgNameTFn: (Formatter) -> Any?): Result<Unit, Error> where T : XofReaderCore<T>, T : AlgorithmName {
+    when (val tryResult = writeAlgNameTFn(f)) {
+        is Result.Ok<*, *> -> tryResult.okValue()
+        is Result.Err<*, *> -> return Result.Err<Unit, Error>(tryResult.errValue())
+    }
+    return run {
+        f.writeStr(" { .. }")
+        Result.Ok<Unit, Error>(Unit)
+    }
 }

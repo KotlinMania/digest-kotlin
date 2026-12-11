@@ -123,6 +123,7 @@ public sealed class TruncSide {
      * Truncate left side, i.e. `out[.. n]`.
      */
     public data object Left : TruncSide()
+
     /**
      * Truncate right side, i.e. `out[m ..]`.
      */
@@ -130,8 +131,8 @@ public sealed class TruncSide {
 
     private fun kmDiscriminant(): Int =
         when (this) {
-        Left -> 0
-        Right -> 1
+            Left -> 0
+            Right -> 1
         }
 
     public fun toByte(): Byte = kmDiscriminant().toByte()

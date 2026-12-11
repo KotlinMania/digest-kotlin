@@ -6,7 +6,6 @@ import io.github.kotlinmania.digest.FixedOutputReset
 import io.github.kotlinmania.digest.Update
 import io.github.kotlinmania.digest.digest.HashMarker
 import io.github.kotlinmania.digest.digest.digestNewD
-import io.github.kotlinmania.rustlang.core.cmp.min
 import io.github.kotlinmania.rustlang.core.slice.chunks
 
 /**
@@ -27,7 +26,7 @@ public fun <D> fixedResetTest(input: List<UByte>, output: List<UByte>, cloneDFn:
         return "whole message after reset"
     }
     // Test that it works when accepting the message in chunks
-    for (n in 1 until min(17, input.size)) {
+    for (n in 1 until minOf(17, input.size)) {
         val hasher1 = newDFn<D>({ "" })
         for (chunk in input.chunks(n)) {
             hasher1.update(chunk)
@@ -54,7 +53,7 @@ public fun <D> fixedTest(input: List<UByte>, output: List<UByte>, defaultDFn: ()
         return "whole message"
     }
     // Test that it works when accepting the message in chunks
-    for (n in 1 until min(17, input.size)) {
+    for (n in 1 until minOf(17, input.size)) {
         val hasher1 = defaultDFn()
         for (chunk in input.chunks(n)) {
             hasher1.update(chunk)

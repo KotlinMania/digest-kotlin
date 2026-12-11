@@ -5,7 +5,6 @@ package io.github.kotlinmania.digest.dev.xof
 
 import io.github.kotlinmania.digest.ExtendableOutputReset
 import io.github.kotlinmania.digest.XofReader
-import io.github.kotlinmania.rustlang.core.cmp.min
 import io.github.kotlinmania.rustlang.core.slice.chunks
 
 /**
@@ -32,7 +31,7 @@ public fun <Reader, D> xofResetTest(input: List<UByte>, output: List<UByte>, def
     }
     buf1.forEach({ b -> b = 0u.toUByte() })
     // Test that it works when accepting the message in chunks
-    for (n in 1 until min(17, input.size)) {
+    for (n in 1 until minOf(17, input.size)) {
         val hasher1 = defaultDFn()
         for (chunk in input.chunks(n)) {
             hasher1.update(chunk)

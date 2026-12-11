@@ -141,7 +141,7 @@ public interface DynDigest {
      */
     public fun finalizeReset(): List<UByte> {
         val result = Vec.fromElem(0, this.outputSize())
-        this.finalizeIntoReset(result).unwrap()
+        this.finalizeIntoReset(result.asMutSlice()).unwrap()
         return result.intoBoxedSlice()
     }
 
@@ -150,7 +150,7 @@ public interface DynDigest {
      */
     public fun finalize(): List<UByte> {
         val result = Vec.fromElem(0, this.outputSize())
-        this.finalizeIntoReset(result).unwrap()
+        this.finalizeIntoReset(result.asMutSlice()).unwrap()
         return result.intoBoxedSlice()
     }
 

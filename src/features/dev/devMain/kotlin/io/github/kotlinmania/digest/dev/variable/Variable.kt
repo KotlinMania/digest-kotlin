@@ -7,7 +7,6 @@ import io.github.kotlinmania.digest.InvalidOutputSize
 import io.github.kotlinmania.digest.VariableOutput
 import io.github.kotlinmania.digest.VariableOutputReset
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.cmp.min
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.chunks
 
@@ -35,7 +34,7 @@ public fun <D> variableResetTest(input: List<UByte>, output: List<UByte>, newDFn
     }
     buf1.forEach({ b -> b = 0u.toUByte() })
     // Test that it works when accepting the message in chunks
-    for (n in 1 until min(17, input.size)) {
+    for (n in 1 until minOf(17, input.size)) {
         val hasher1 = newDFn(output.size, { Result.default() }).unwrap()
         for (chunk in input.chunks(n)) {
             hasher1.update(chunk)
@@ -70,7 +69,7 @@ public fun <D> variableTest(input: List<UByte>, output: List<UByte>, newDFn: (In
     }
     buf1.forEach({ b -> b = 0u.toUByte() })
     // Test that it works when accepting the message in chunks
-    for (n in 1 until min(17, input.size)) {
+    for (n in 1 until minOf(17, input.size)) {
         val hasher1 = newDFn(output.size, { Result.default() }).unwrap()
         for (chunk in input.chunks(n)) {
             hasher1.update(chunk)

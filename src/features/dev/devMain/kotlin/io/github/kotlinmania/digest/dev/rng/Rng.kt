@@ -13,7 +13,8 @@ import io.github.kotlinmania.rustlang.core.num.wrapping.Wrapping
 /**
  * Initial RNG state used in tests.
  */
-public val RNG: XorShiftRng = XorShiftRng(x = Wrapping(0x07873B4A), y = Wrapping(0xFAAB8FFE), z = Wrapping(0x1745980F), w = Wrapping(0xB0ADB4F3))
+public val RNG: XorShiftRng
+    get() = XorShiftRng(x = Wrapping(0x07873B4Au), y = Wrapping(0xFAAB8FFEu), z = Wrapping(0x1745980Fu), w = Wrapping(0xB0ADB4F3u))
 
 /**
  * Xorshift RNG instance/
@@ -38,7 +39,7 @@ public open class XorShiftRng internal constructor(
 
     public open fun fill(buf: UByteArray) {
         for (chunk in buf.chunksExactMut(4)) {
-            run { val dstTmp0 = chunk; val srcTmp0 = (run { val rawBits = this.nextU32(); ubyteArrayOf(rawBits.toUByte(), (rawBits shr 8).toUByte(), (rawBits shr 16).toUByte(), (rawBits shr 24).toUByte()) }); for (idxTmp0 in srcTmp0.indices) dstTmp0[idxTmp0] = srcTmp0[idxTmp0] }
+            run { val dstTmp0 = chunk; val srcTmp0 = run { val rawBits = this.nextU32(); ubyteArrayOf(rawBits.toUByte(), (rawBits shr 8).toUByte(), (rawBits shr 16).toUByte(), (rawBits shr 24).toUByte()) }; for (idxTmp0 in srcTmp0.indices) dstTmp0[idxTmp0] = srcTmp0[idxTmp0] }
         }
     }
 

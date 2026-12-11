@@ -18,6 +18,7 @@ import io.github.kotlinmania.digest.coreapi.UpdateCore
 import io.github.kotlinmania.digest.coreapi.VariableOutputCore
 import io.github.kotlinmania.digest.digest.HashMarker
 import io.github.kotlinmania.rustlang.core.fmt.Error
+import io.github.kotlinmania.rustlang.core.fmt.Formatter
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.mem.get
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -32,7 +33,8 @@ public open class RtVariableCoreWrapper<T, BufferKind> internal constructor(
     public var core: T,
     bufferCtorArg: BlockBuffer<BlockSize, BufferKind>,
     internal var outputSize: Int,
-) : Update<RtVariableCoreWrapper<T, BufferKind>>, VariableOutput<RtVariableCoreWrapper<T, BufferKind>> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T> {
+) : Update<RtVariableCoreWrapper<T, BufferKind>>,
+    VariableOutput<RtVariableCoreWrapper<T, BufferKind>> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T> {
     public var buffer: BlockBuffer<BlockSize, BufferKind> = bufferCtorArg
         internal set
 
@@ -103,13 +105,22 @@ public fun <BufferKind, T> RtVariableCoreWrapper<T, BufferKind>.reset() where T 
 }
 
 public fun <BufferKind, T> RtVariableCoreWrapper<T, BufferKind>.finalizeVariableReset(out: MutableList<UByte>): Result<Unit, InvalidBufferSize> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T>, T : Reset {
-    when (val tryResult = this.finalizeDirty(out)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, InvalidBufferSize>(tryResult.errValue()) }
+    when (val tryResult = this.finalizeDirty(out)) {
+        is Result.Ok<*, *> -> tryResult.okValue()
+        is Result.Err<*, *> -> return Result.Err<Unit, InvalidBufferSize>(tryResult.errValue())
+    }
     this.core.reset()
     this.buffer.reset()
     return Result.Ok<Unit, InvalidBufferSize>(Unit)
 }
 
-public fun <BufferKind, T> RtVariableCoreWrapper<T, BufferKind>.fmt(f: StringBuilder, writeAlgNameTFn: (StringBuilder) -> Any?): Result<Unit, Error> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T>, T : AlgorithmName {
-    when (val tryResult = writeAlgNameTFn(f)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue()) }
-    return run { f.append(" { .. }"); Result.Ok<Unit, Error>(Unit) }
+public fun <BufferKind, T> RtVariableCoreWrapper<T, BufferKind>.fmt(f: Formatter, writeAlgNameTFn: (Formatter) -> Any?): Result<Unit, Error> where T : VariableOutputCore<T, BufferKind>, T : UpdateCore<T>, T : AlgorithmName {
+    when (val tryResult = writeAlgNameTFn(f)) {
+        is Result.Ok<*, *> -> tryResult.okValue()
+        is Result.Err<*, *> -> return Result.Err<Unit, Error>(tryResult.errValue())
+    }
+    return run {
+        f.writeStr(" { .. }")
+        Result.Ok<Unit, Error>(Unit)
+    }
 }

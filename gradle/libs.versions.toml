@@ -38,3 +38,6 @@ digest-kotlin-dev-featureMain = [
 digest-kotlin-mac-featureMain = [
   "rust-lang-kotlin",
 ]
+rust-lang-commonMain = [
+  "rust-lang-kotlin",
+]

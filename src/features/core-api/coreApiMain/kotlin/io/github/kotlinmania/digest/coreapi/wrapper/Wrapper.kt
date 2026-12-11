@@ -23,7 +23,9 @@ import io.github.kotlinmania.digest.coreapi.UpdateCore
 import io.github.kotlinmania.digest.coreapi.XofReaderCore
 import io.github.kotlinmania.digest.coreapi.xofreader.XofReaderCoreWrapper
 import io.github.kotlinmania.digest.digest.HashMarker
+import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.fmt.Error
+import io.github.kotlinmania.rustlang.core.fmt.Formatter
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.result.Result
 
@@ -37,7 +39,8 @@ public typealias Reader<T> = XofReaderCoreWrapper<T.ReaderCore>
 public open class CoreWrapper<T, BufferKind> internal constructor(
     public var core: T,
     bufferCtorArg: BlockBuffer<BlockSize, BufferKind>,
-) : Sealed, CoreProxy<T> where T : BufferKindUser<BufferKind> {
+) : Sealed,
+    CoreProxy<T> where T : BufferKindUser<BufferKind> {
     public var buffer: BlockBuffer<BlockSize, BufferKind> = bufferCtorArg
         internal set
 
@@ -82,12 +85,18 @@ public fun <T, BufferKind> CoreWrapper<T, BufferKind>.asHashMarker(): HashMarker
 public fun <BufferKind, T> keyInitNewCoreWrapperT(key: Key<CoreWrapper<T, BufferKind>>, newTFn: (Key<CoreWrapper<T, BufferKind>>) -> Any?): CoreWrapper<T, BufferKind> where T : BufferKindUser<BufferKind>, T : KeyInit = CoreWrapper(core = newTFn(key), buffer = Default.default())
 
 public fun <BufferKind, T> keyInitNewFromSliceCoreWrapperT(key: List<UByte>, newFromSliceTFn: (List<UByte>) -> Any?): Result<CoreWrapper<T, BufferKind>, InvalidLength> where T : BufferKindUser<BufferKind>, T : KeyInit {
-    return Result.Ok<CoreWrapper<T, BufferKind>, InvalidLength>(CoreWrapper(core = when (val tryResult = newFromSliceTFn(key)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<CoreWrapper<T, BufferKind>, InvalidLength>(tryResult.errValue()) }, buffer = Default.default()))
+    return Result.Ok<CoreWrapper<T, BufferKind>, InvalidLength>(CoreWrapper(core = when (val tryResult = newFromSliceTFn(key)) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<CoreWrapper<T, BufferKind>, InvalidLength>(tryResult.errValue()) }, buffer = Default.default()))
 }
 
-public fun <BufferKind, T> CoreWrapper<T, BufferKind>.fmt(f: StringBuilder, writeAlgNameTFn: (StringBuilder) -> Any?): Result<Unit, Error> where T : BufferKindUser<BufferKind>, T : AlgorithmName {
-    when (val tryResult = writeAlgNameTFn(f)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue()) }
-    return run { f.append(" { .. }"); Result.Ok<Unit, Error>(Unit) }
+public fun <BufferKind, T> CoreWrapper<T, BufferKind>.fmt(f: Formatter, writeAlgNameTFn: (Formatter) -> Any?): Result<Unit, Error> where T : BufferKindUser<BufferKind>, T : AlgorithmName {
+    when (val tryResult = writeAlgNameTFn(f)) {
+        is Result.Ok<*, *> -> tryResult.okValue()
+        is Result.Err<*, *> -> return Result.Err<Unit, Error>(tryResult.errValue())
+    }
+    return run {
+        f.writeStr(" { .. }")
+        Result.Ok<Unit, Error>(Unit)
+    }
 }
 
 public fun <BufferKind, T> CoreWrapper<T, BufferKind>.reset() where T : BufferKindUser<BufferKind>, T : Reset {
@@ -110,8 +119,9 @@ internal class CoreWrapperUpdateAdapter<T, BufferKind>(
 internal fun <T, BufferKind> CoreWrapper<T, BufferKind>.asUpdate(): CoreWrapperUpdateAdapter<T, BufferKind> where T : BufferKindUser<BufferKind>, T : UpdateCore<T> = CoreWrapperUpdateAdapter<T, BufferKind>(this)
 
 public fun <BufferKind, T> CoreWrapper<T, BufferKind>.finalizeInto(out: Output<CoreWrapper<T, BufferKind>>) where T : FixedOutputCore<T, BufferKind> {
-    val core = this.core
-    val buffer = this.buffer
+    val selfMut = this.clone()
+    val core = selfMut.core
+    val buffer = selfMut.buffer
     core.finalizeFixedCore(buffer, out)
 }
 

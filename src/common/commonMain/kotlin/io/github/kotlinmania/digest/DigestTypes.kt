@@ -5,6 +5,7 @@ import io.github.kotlinmania.cryptocommon.OutputSizeUser
 import io.github.kotlinmania.cryptocommon.Reset
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.convert.AsRef
+import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.result.Result
 
 /**
@@ -83,7 +84,7 @@ public interface XofReader {
      * they have size of 2 and 3 words respectively.
      */
     public fun readBoxed(n: Int): List<UByte> {
-        val buf = Vec.fromElem(0u.toUByte(), n).intoBoxedSlice()
+        val buf = Vec.fromElem(0u.toUByte(), n, PrimitiveLayouts.U8).intoBoxedSlice()
         this.read(buf)
         return buf
     }
@@ -108,7 +109,7 @@ public interface ExtendableOutput<T : ExtendableOutput<T, Reader>, out Reader> :
     /**
      * Compute hash of `data` and write it into `output`.
      */
-    public fun digestXof(input: AsRef<List<UByte>>, output: MutableList<UByte>)
+    public fun digestXof(input: AsRef<List<UByte>>, output: MutableList<UByte>) {}
 
     /**
      * Retrieve result into a boxed slice of the specified size and consume
@@ -118,7 +119,7 @@ public interface ExtendableOutput<T : ExtendableOutput<T, Reader>, out Reader> :
      * they have size of 2 and 3 words respectively.
      */
     public fun finalizeBoxed(outputSize: Int): List<UByte> {
-        val buf = Vec.fromElem(0u.toUByte(), outputSize).intoBoxedSlice()
+        val buf = Vec.fromElem(0u.toUByte(), outputSize, PrimitiveLayouts.U8).intoBoxedSlice()
         this.finalizeXof().read(buf)
         return buf
     }
@@ -148,7 +149,7 @@ public interface ExtendableOutputReset<T : ExtendableOutputReset<T, Reader>, out
      * they have size of 2 and 3 words respectively.
      */
     public fun finalizeBoxedReset(outputSize: Int): List<UByte> {
-        val buf = Vec.fromElem(0u.toUByte(), outputSize).intoBoxedSlice()
+        val buf = Vec.fromElem(0u.toUByte(), outputSize, PrimitiveLayouts.U8).intoBoxedSlice()
         this.finalizeXofReset().read(buf)
         return buf
     }
@@ -192,7 +193,7 @@ public interface VariableOutput<T : VariableOutput<T>> : Update<T> {
      * `InvalidOutputSize`.
      */
     public fun digestVariable(input: AsRef<List<UByte>>, output: MutableList<UByte>): Result<Unit, InvalidOutputSize> {
-        val hasher = when (val tryResult = this.new(output.size)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, InvalidOutputSize>(tryResult.errValue()) }
+        val hasher = when (val tryResult = this.new(output.size)) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<Unit, InvalidOutputSize>(tryResult.errValue()) }
         hasher.update(input.asRef())
         return hasher.finalizeVariable(output).mapErr({ InvalidOutputSize() })
     }
@@ -205,7 +206,7 @@ public interface VariableOutput<T : VariableOutput<T>> : Update<T> {
      */
     public fun finalizeBoxed(): List<UByte> {
         val n = this.outputSize()
-        val buf = Vec.fromElem(0u.toUByte(), n).intoBoxedSlice()
+        val buf = Vec.fromElem(0u.toUByte(), n, PrimitiveLayouts.U8).intoBoxedSlice()
         this.finalizeVariable(buf).expect("buf length is equal to output_size")
         return buf
     }
@@ -231,7 +232,7 @@ public interface VariableOutputReset<T : VariableOutputReset<T>> : VariableOutpu
      */
     public fun finalizeBoxedReset(): List<UByte> {
         val n = this.outputSize()
-        val buf = Vec.fromElem(0u.toUByte(), n).intoBoxedSlice()
+        val buf = Vec.fromElem(0u.toUByte(), n, PrimitiveLayouts.U8).intoBoxedSlice()
         this.finalizeVariableReset(buf).expect("buf length is equal to output_size")
         return buf
     }
